@@ -8,7 +8,6 @@ interface ProductState {
     error: string | null;
 }
 
-// TODO: later test with thunder client in vscode to check if the api is working correctly and if the endpoints are correct
 export const useProductStore = defineStore('product', {
     state: (): ProductState => ({
         products: [],

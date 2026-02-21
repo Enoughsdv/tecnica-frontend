@@ -1,8 +1,9 @@
 <script setup lang="ts">
-import { ref, reactive, computed } from 'vue';
+import { ref, reactive, computed, onMounted } from 'vue';
 import { useProductStore } from '@/stores/product';
 import { validateProduct, getErrorMessage } from '@/utils/validations';
 import type { Product, Category } from '@/types/product';
+import { useCategoryStore } from '@/stores/category';
 
 interface Props {
   product?: Product | null;
@@ -122,6 +123,13 @@ const handleCancel = () => {
   validationErrors.value = [];
   emit('cancel');
 };
+
+const categoryStore = useCategoryStore();
+
+onMounted(() => {
+  categoryStore.fetchCategories();
+});
+
 </script>
 
 <template>
@@ -210,6 +218,13 @@ const handleCancel = () => {
         </p>
       </div>
 
+    <!-- <tbody>
+        <tr v-for="category in store.categories" :key="category.id">
+          <td>{{ category.id }}</td>
+          <td>{{ category.name }}</td>
+        </tr>
+    </tbody> -->
+
       <!-- Category field -->
       <div>
         <label for="category" class="block text-sm font-medium text-gray-700 mb-1">
@@ -222,7 +237,7 @@ const handleCancel = () => {
           :class="{ 'border-red-500': getErrorMessage(validationErrors, 'category_id') }"
         >
           <option value="">Select a category</option>
-          <option v-for="category in categories" :key="category.id" :value="category.id">
+          <option v-for="category in categoryStore.categories" :key="category.id" :value="category.id">
             {{ category.name }}
           </option>
         </select>

@@ -17,7 +17,7 @@ onMounted(() => {
 
   <br>
 
-  <p>{{ store.products.length }} categories loaded</p>
+  <p>{{ store.categories.length }} categories loaded</p>
 
   <table>
     <thead>
@@ -28,7 +28,7 @@ onMounted(() => {
         </tr>
     </thead>
     <tbody>
-        <tr v-for="category in store.products" :key="category.id">
+        <tr v-for="category in store.categories" :key="category.id">
           <td>{{ category.id }}</td>
           <td>{{ category.name }}</td>
         </tr>
